@@ -11,7 +11,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// The repository the dashboard's env/up.sh serves inside dind, where the backend
+// The repository hivepaas's web/e2e/env/up.sh serves inside dind, where the backend
 // reaches it: main has two commits, each a Dockerfile printing which it is;
 // develop is at the first. Their hashes are these on every env.
 const (

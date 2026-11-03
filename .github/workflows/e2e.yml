@@ -1,9 +1,9 @@
 name: E2E
 
 # The CLI against a throwaway HivePaaS (docs/superpowers/specs/2026-10-09-cli-e2e-design.md):
-# the dashboard's e2e/env/up.sh builds the backend - checked out beside it, with
-# app-templates - and runs it inside dind on the runner. On each push and pull
-# request, and every night, when the backend and the dashboard may have moved.
+# hivepaas's web/e2e/env/up.sh builds the backend and its dashboard (web/) - with
+# app-templates checked out beside it - and runs them inside dind on the runner.
+# On each push and pull request, and every night, when the backend may have moved.
 
 on:
   push:
@@ -32,10 +32,6 @@ jobs:
           path: hivepaas-cli
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: hivepaas/hivepaas-dashboard
-          path: hivepaas-dashboard
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
           repository: hivepaas/hivepaas
           path: hivepaas
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -54,16 +50,16 @@ jobs:
           # The release image builds the dashboard on node:26.
           node-version: "26"
           cache: yarn
-          cache-dependency-path: hivepaas-dashboard/yarn.lock
+          cache-dependency-path: hivepaas/web/yarn.lock
 
       - name: The backend's devtools image, which migrates the database
         working-directory: hivepaas
         run: make init
       - name: The dashboard's packages, which up.sh builds it with
-        working-directory: hivepaas-dashboard
+        working-directory: hivepaas/web
         run: yarn install --frozen-lockfile
       - name: A throwaway HivePaaS
-        working-directory: hivepaas-dashboard/e2e
+        working-directory: hivepaas/web/e2e
         run: ./env/up.sh
 
       - name: The CLI's end-to-end tests
@@ -79,5 +75,5 @@ jobs:
           docker exec hp-e2e-dind tail -n 100 /hp/agent.log || true
       - name: Down
         if: always()
-        working-directory: hivepaas-dashboard/e2e
+        working-directory: hivepaas/web/e2e
         run: ./env/down.sh

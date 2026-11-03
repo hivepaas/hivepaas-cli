@@ -12,7 +12,7 @@ test:
 lint:
 	golangci-lint run ./...
 
-# The built CLI against a throwaway installation - the dashboard's e2e/env/up.sh -
+# The built CLI against a throwaway installation - hivepaas's web/e2e/env/up.sh -
 # at HP_E2E_BASE_URL. The build tag keeps these out of `make test`.
 e2e:
 	go test -tags e2e -count=1 -timeout 30m ./e2e/...

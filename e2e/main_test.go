@@ -1,7 +1,7 @@
 //go:build e2e
 
-// Package e2e runs the CLI's binary against a throwaway installation - the
-// dashboard's e2e/env/up.sh - as a CI job runs it, and looks at what it did.
+// Package e2e runs the CLI's binary against a throwaway installation -
+// hivepaas's web/e2e/env/up.sh - as a CI job runs it, and looks at what it did.
 // docs/superpowers/specs/2026-10-09-cli-e2e-design.md says what and how.
 package e2e
 
@@ -61,7 +61,7 @@ func TestMain(m *testing.M) {
 func runAll(m *testing.M) int {
 	if isLocalBackend(env.baseURL) {
 		fmt.Fprintf(os.Stderr, "%s is the local backend, a developer's own data: these tests make, deploy and "+
-			"remove things. Run them on the throwaway installation - the dashboard's e2e/env/up.sh - with "+
+			"remove things. Run them on the throwaway installation - hivepaas's web/e2e/env/up.sh - with "+
 			"HP_E2E_BASE_URL=http://localhost:10010.\n", env.baseURL)
 		return 1
 	}

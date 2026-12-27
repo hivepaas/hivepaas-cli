@@ -2,7 +2,7 @@ module github.com/hivepaas/hivepaas-cli
 
 go 1.27
 
-toolchain go1.27.1
+toolchain go1.27.5
 
 require (
 	github.com/gorilla/websocket v1.5.3
